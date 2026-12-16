@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#312e81">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Currency Converter: live exchange rates from ExchangeRate-API, favorites, history and offline cache">
+  <title>Currency Converter</title>
+  <!-- Иконка вкладки: встроенная SVG (градиентная монета с двумя стрелками) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%238b5cf6'/%3E%3Cstop%20offset='1'%20stop-color='%2314b8a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx='32'%20cy='32'%20r='30'%20fill='url(%23g)'/%3E%3Cpath%20d='M18%2026h26l-7-7M46%2038H20l7%207'%20stroke='%23fff'%20stroke-width='5'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./normalize.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Цветные пятна на фоне (декор) -->
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+
+  <main class="card">
+    <!-- Шапка: логотип, название и статус API -->
+    <header class="card-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⇄</span>
+        <div>
+          <h1>Currency Converter</h1>
+          <p class="subtitle">Live exchange rates · 160+ currencies</p>
+        </div>
+      </div>
+      <span class="api-status" id="apiStatus" role="status">Connecting…</span>
+    </header>
+
+    <!-- Форма: сумма, из какой валюты, в какую -->
+    <form class="converter" id="converterForm" novalidate>
+      <label class="field field-amount">
+        <span class="field-label">Amount</span>
+        <input id="amountInput" type="number" inputmode="decimal" min="0" step="any" value="100" aria-label="Amount">
+      </label>
+
+      <div class="pair">
+        <label class="field">
+          <span class="field-label">From</span>
+          <select id="fromSelect" aria-label="From currency"></select>
+        </label>
+        <button type="button" class="swap-btn" id="swapBtn" title="Swap currencies" aria-label="Swap currencies">⇄</button>
+        <label class="field">
+          <span class="field-label">To</span>
+          <select id="toSelect" aria-label="To currency"></select>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-primary" id="convertBtn">Convert</button>
+    </form>
+
+    <!-- Результат конвертации -->
+    <section class="result" id="result" aria-live="polite">
+      <p class="result-from" id="resultFrom">100 USD =</p>
+      <p class="result-value" id="resultValue">—</p>
+      <p class="result-rate" id="resultRate">Loading rates…</p>
+      <div class="result-actions">
+        <button type="button" class="chip-btn" id="favBtn" title="Save this pair">☆ Save pair</button>
+        <button type="button" class="chip-btn" id="copyBtn" title="Copy result">⧉ Copy</button>
+      </div>
+    </section>
+
+    <!-- Сообщения: загрузка и ошибки -->
+    <p class="message" id="message" aria-live="polite"></p>
+
+    <!-- Избранные пары (localStorage) -->
+    <section class="block">
+      <h2>Favorite pairs</h2>
+      <div class="favorites" id="favorites"></div>
+      <p class="empty" id="favEmpty">No favorites yet. Press “Save pair”.</p>
+    </section>
+
+    <!-- Популярные курсы для выбранной валюты -->
+    <section class="block">
+      <h2>Popular rates for <span id="quickBase">USD</span></h2>
+      <ul class="quick-rates" id="quickRates"></ul>
+    </section>
+
+    <!-- История конвертаций (localStorage) -->
+    <section class="block">
+      <div class="block-head">
+        <h2>History</h2>
+        <button type="button" class="link-btn" id="clearHistoryBtn">Clear</button>
+      </div>
+      <ul class="history" id="history"></ul>
+      <p class="empty" id="historyEmpty">No conversions yet.</p>
+    </section>
+
+    <footer class="card-footer">
+      <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
+      <span>Updated <span id="updatedAt">—</span></span>
+    </footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
